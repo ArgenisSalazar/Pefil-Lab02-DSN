@@ -1,0 +1,128 @@
+/* --- Estilos Base y Variables --- */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --accent-color: #764ba2;
+  --text-dark: #2d3436;
+  --text-gray: #636e72;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif; /* Asegúrate de que se vea moderna */
+}
+
+/* --- Centrado Absoluto con Fondo Animado --- */
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Ocupa el 100% de la ventana */
+  width: 100%;
+  background: var(--primary-gradient);
+  padding: 20px;
+  /* Efecto de fondo sutil */
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Tarjeta de Perfil Estilo Glassmorphism --- */
+.profile-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px); /* Efecto de desenfoque detrás */
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  padding: 50px 40px;
+  width: 100%;
+  max-width: 500px; /* Tarjeta más estilizada y estrecha */
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-card:hover {
+  transform: scale(1.02); /* Crece ligeramente al pasar el mouse */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Elementos de la Tarjeta --- */
+.profile-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: block;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.profile-name {
+  font-size: 2.2rem;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+  letter-spacing: -0.5px;
+}
+
+.profile-rol {
+  color: var(--accent-color);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.profile-bio {
+  color: var(--text-gray);
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* --- Habilidades (Grid Centrado) --- */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.skill-tag {
+  background: white;
+  color: var(--accent-color);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+  transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* --- Ajuste para pantallas muy pequeñas --- */
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 30px 20px;
+  }
+  
+  .profile-name {
+    font-size: 1.8rem;
+  }
+}
